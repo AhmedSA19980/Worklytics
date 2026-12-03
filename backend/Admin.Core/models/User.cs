@@ -53,6 +53,8 @@ namespace Admin.Core.models
         public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
         public ICollection<RefreshToken> RefreshToken { get; set; } = new HashSet<RefreshToken>();
 
+        public string? ImageProfile { get; set; }
+
     }
 }
 

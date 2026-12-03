@@ -26,5 +26,7 @@ namespace Admin.Core.DTOs.users
         public string Email { get; set; }
 
         public string Password { get; set; }
+
+        public string? ImageProfile { get; set; }
     }
 }
