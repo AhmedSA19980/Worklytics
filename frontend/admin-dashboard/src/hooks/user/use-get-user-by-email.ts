@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getUserByEmail } from "@/services/user/get-user-by-email.service";
 import { EmailReq } from "@/types/user/req/email";
-import { string } from "zod";
+
 
 export function useGetUserByEmail( email : EmailReq) {
   return useQuery({
