@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SetAuthCookies } from "@/lib/auth-cookies";
 import { LoginFormReq } from "@/types/user/login/req/loginform";
-import { LoginResponse } from "@/types/loginresponse";
+import { LoginResponse } from "@/types/user/login/res/login-bff-res";
 
 export const runtime = "nodejs";
 
@@ -10,8 +10,8 @@ export async function POST(request: NextRequest) {
     const { identifier, password }: LoginFormReq = await request.json();
 
     if (
-      identifier !== "string" ||
-      password !== "string" ||
+     typeof identifier !== "string" ||
+     typeof password !== "string" ||
       !identifier.trim() ||
       !password
     ) {
