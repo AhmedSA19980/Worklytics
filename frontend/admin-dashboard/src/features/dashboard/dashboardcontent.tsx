@@ -1,11 +1,11 @@
 import { StatCard } from "@/components/common/statcard";
+import { User, Workflow } from "lucide-react";
 import { ReactNode } from "react";
 
 export const DashboardContent = ():ReactNode => {
   return (
     <main className=" h-full space-y-8 p-8">
-      {/* Hero */}
-
+      
       <section className="rounded-xl bg-blue-600 p-8 text-white">
         <h1 className="text-3xl font-bold">Welcome Back, Ahmed 👋</h1>
 
@@ -17,13 +17,22 @@ export const DashboardContent = ():ReactNode => {
       {/* KPI */}
 
       <section className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        <StatCard title="Revenue" value="$82,530" change="+12%" />
+        <StatCard
+          title="Total Employee"
+          value="$82,530"
+          change="+12%"
+          icon={<User />}
+        />
 
-        <StatCard title="Orders" value="354" change="+7%" />
+        <StatCard title="Depatments" value="354" change="+7%" icon={<User />} />
 
-        <StatCard title="Customers" value="1,245" change="+18%" />
+        <StatCard
+          title="Position"
+          value="1,245"
+          change="+18%"
+          icon={<Workflow />}
+        />
 
-        <StatCard title="Products" value="526" change="+4%" />
       </section>
 
       {/* Grid */}
