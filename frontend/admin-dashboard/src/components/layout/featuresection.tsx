@@ -1,19 +1,5 @@
 "use client";
 
-import {
-  Users,
-  BarChart3,
-  BrainCircuit,
-  Target,
-  Building2,
-  ShieldCheck,
-  TrendingUp,
-  BellRing,
-  Sparkles,
-  ClipboardCheck,
-  FileText,
-  ArrowUpRight,
-} from "lucide-react";
 import { CapabilityVisual } from "./capabilityvisual";
 import { capabilities } from "@/data/capabilities";
 
