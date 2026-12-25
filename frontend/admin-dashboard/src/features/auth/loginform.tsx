@@ -10,7 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { Label } from "@/components/ui/label";
 import { LoginSchema } from "@/schemas/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,7 +39,6 @@ export default function LoginForm() {
     try {
       await LoginMutation.mutateAsync(data);
       router.replace("/dashboard");
-      router.reload();
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         const status = error.response?.status;
