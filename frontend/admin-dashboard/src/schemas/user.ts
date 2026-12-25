@@ -11,4 +11,5 @@ export const userSchema = z.object({
     username:alphaNummbericMin6,
     email:email,
     password: z.string().min(8, "Password must be at least 8 characters"),
+    imageProfile: z.string()
 });
