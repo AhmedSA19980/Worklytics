@@ -7,8 +7,6 @@ export function useGenerateAndAssignEmployeeNumber() {
 
   return useMutation({
     mutationFn: generateAndAssignEmployeeNumber,
-
-
     onSuccess: async (_, variables) => {
       await Promise.all([
         queryClient.invalidateQueries({
