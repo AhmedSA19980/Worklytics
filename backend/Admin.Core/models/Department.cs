@@ -20,14 +20,25 @@ namespace Admin.Core.models
         [Required]
         public string Description { get; set; }
 
-        
-        [ForeignKey("User")]
-        public int? ManagerId { get; set; }
 
+        // Department manager (optional)  the relationship is configure explicitly .
+        public int? ManagerId { get; set; }
+        public User Manager { get; set; }
+
+
+        // Employees belonging to this department
+        public ICollection<User> Employees { get; set; }
+            = new List<User>();
+
+
+        public ICollection<EmployeeDepartment> EmployeeAssignments
+        { get; set; } = new List<EmployeeDepartment>();
 
         [Required]
         public bool IsActive { get; set; }
 
+        public ICollection<Position> Positions { get; set; }
+        = new List<Position>();
 
     }
 }
