@@ -19,7 +19,7 @@ namespace  Admin.Core.DTOs.users
 
         public DateTimeOffset JoinedAt { get; set; }
     
-        public string password { get; set; }
+       public string password { get; set; }
 
         public List<string> Roles {  get; set; }
 

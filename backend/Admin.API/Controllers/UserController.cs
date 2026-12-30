@@ -1,6 +1,9 @@
 ﻿using Admin.Application;
 using Admin.Core.DTOs.users;
+using Admin.Core.interfaces.clientprovider;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
@@ -12,11 +15,14 @@ namespace Admin.API.Controllers
     {
 
         private readonly UserService _userService;
+        private readonly ClientIpProvider _clientIpProvider;
+
         public UserController(UserService userService) { 
         
             _userService = userService; 
         }
 
+        [Authorize(Policy = "OnwerOnly")]
         [HttpGet("getUserByEmail", Name = "getUserByEmail")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -39,6 +45,7 @@ namespace Admin.API.Controllers
 
         }
 
+        [AllowAnonymous]
         [HttpPost("addUser", Name = "addUser")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -62,6 +69,8 @@ namespace Admin.API.Controllers
 
         }
 
+
+        [Authorize(Policy = "OnwerOnly")]
         [HttpPatch("updateUser", Name = "updateUser")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -81,32 +90,33 @@ namespace Admin.API.Controllers
 
         }
 
+        [Authorize(Policy = "OnwerOnly")]
         [HttpPatch("changePassword", Name = "changePassword")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<int>> Change(ChangePassDto password)
+        public async Task<ActionResult<int>> changePassword(ChangePassDto password)
         {
-            if (password == null || string.IsNullOrEmpty(password.Password) || password.ID < 0 
+            if (password == null || string.IsNullOrEmpty(password.NewPassword) || password.ID < 0 
                )
             {
                 return BadRequest($"All fields are required / Non negative numeric is accpeted for Id");
             }
 
-
-            bool newUser = await _userService.ChangePasswordAsync(password);
+           var clientIpAddress =  _clientIpProvider.GetClientIpAddress();
+            bool newUser = await _userService.ChangePasswordAsync(password , clientIpAddress);
 
             return newUser == true ? Ok($"{password.ID} user password is Update") : Ok($"{password.ID} user password is Failed to update");
 
         }
 
-        
 
+        [Authorize]
         [HttpGet("getUserByUsername", Name = "getUserByUsername")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<UserDto>> GetUserByusername(string username)
+        public async Task<ActionResult<GeneralUserDTO>> GetUserByusername(string username)
         {
 
             if (string.IsNullOrEmpty(username))
@@ -124,11 +134,12 @@ namespace Admin.API.Controllers
 
         }
 
+        [Authorize(Policy = "AdminOrManagerOrHR")]
         [HttpGet("getUserByUserId", Name = "getUserByUserId")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<UserDto>> GetUserByusername(int userId)
+        public async Task<ActionResult<UserDto>> GetUserByuserId(int userId)
         {
 
             if (userId < 0)
@@ -147,12 +158,12 @@ namespace Admin.API.Controllers
         }
 
 
-
+        [Authorize]
         [HttpGet("allUser", Name = "allUser")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<UserDto>>> AllUser()
+        public async Task<ActionResult<IEnumerable<GeneralUserDTO>>> AllUser()
         {
             List<UserDto> users = await _userService.AllUsers();
 
@@ -164,6 +175,7 @@ namespace Admin.API.Controllers
 
         }
 
+        [Authorize(Policy = "AdminOnly")]
         [HttpGet("userRoles", Name = "userRoles")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -177,6 +189,73 @@ namespace Admin.API.Controllers
                 return NotFound($"users data are null.");
             }
             return Ok(userRoles);
+        }
+
+        [Authorize(Policy = "AdminOnly")]
+        [HttpPatch("AssignEmpolyeNoToEmp", Name = "AssignEmpolyeNoToEmp")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<GenerateEmployeeNumberResDTO>> AssignEmpolyeNoToEmp(int userId)
+        {
+            if (userId <= 0 )
+            {
+                return BadRequest("Non negative numeric is accpeted for Id");
+            }
+
+            bool result = await _userService.AssignEmpolyeNoToEmp(userId);
+
+            if (result == null) { return NotFound("Employee not found."); }
+
+            return
+                   Ok(new GenerateEmployeeNumberResDTO
+                   {
+                       EmployeeId = userId,
+                       //  EmployeeNumber = result.EmployeeNumber,
+                       Message = "Employee number generated and assigned successfully."
+                   });
+                   
+
+        }
+
+        [Authorize(Policy = "AdminOrManagerOrHR")]
+        [HttpPatch("AssigningPositionToEmployee", Name = "AssigningPositionToEmployee")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<OkObjectResult>> AssigningPositionToEmployee(AssigningPositionToEmployeeDTO positionEmpDto)
+        {
+            if (positionEmpDto.EmployeeId < 0 | positionEmpDto.PositionId < 0)
+            {
+                return BadRequest("Invalid Input");
+            }
+
+            bool user = await _userService.AssigningPositionToEmployee(positionEmpDto);
+
+            return user == true ? Ok($"Position has assigned to user Id: {positionEmpDto.EmployeeId}") :
+                Ok($"Position failed to assign to user ");
+
+        }
+
+
+
+        [Authorize(Policy = "AdminOrManagerOrHR")]
+        [HttpPatch("AssigningManagertoempolyee", Name = "AssigningManagertoempolyee")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<OkObjectResult>> AssigningManagertoempolyee(AssigningManagertoempolyeeDTO mangerEmpDto)
+        {
+            if (mangerEmpDto.EmployeeId < 0 | mangerEmpDto.ManagerId  < 0)
+            {
+                return BadRequest("Invalid Input");
+            }
+
+            bool user = await _userService.AssigningManagertoempolyee(mangerEmpDto);
+
+            return user == true ? Ok($"Manager  has assigned to employee Id : {mangerEmpDto.EmployeeId}") :
+                Ok($"Manager failed to assign to user Id ");
+
         }
 
     }

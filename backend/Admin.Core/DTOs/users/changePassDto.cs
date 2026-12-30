@@ -9,6 +9,7 @@ namespace  Admin.Core.DTOs.users
     public  class ChangePassDto
     {
         public int ID { get; set; }
-        public string Password { get; set; }
+        public string NewPassword { get; set; }
+        public string CurrentPassowrd { get; set; }
     }
 }
