@@ -54,6 +54,11 @@ namespace Admin.Core.models
         public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
         public ICollection<RefreshToken> RefreshToken { get; set; } = new HashSet<RefreshToken>();
 
+        public ICollection<ProjectMember> ProjectMemberships { get; set; }
+      = new List<ProjectMember>();
+        public ICollection<UserMeetings> UserMeetings { get; set; }= new List<UserMeetings>();  
+        public ICollection<TaskAssignment> UserTaskAssignments { get; set; } = new List<TaskAssignment>();
+        public ICollection<PasswordResetToken> PasswordResetTokens { get; set; } = new List<PasswordResetToken>();
         public string? ImageProfile { get; set; }
 
     }
