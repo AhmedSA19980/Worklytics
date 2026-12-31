@@ -17,6 +17,7 @@ namespace  Admin.Core.DTOs.users
         public string? ImageProfile { get; set; }
       
 
+        public string ImageProfile { get; set; }
 
     }
 }
