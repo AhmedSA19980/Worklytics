@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Admin.Data
 {
-    public class DepartmentRep : IDepartmentRepository<Department>, IDepartmentManagementRepository
+    public class DepartmentRep :  IDepartmentManagementRepository<Department>
     {
 
         private readonly AppDbContext _context;
@@ -75,7 +75,7 @@ namespace Admin.Data
                 ThenInclude(r => r.Role)
                 .FirstOrDefaultAsync(emp =>
             emp.Id == enRoleLogs.UserId && 
-            emp.DepartmentId == enRoleLogs.DepartmentId);
+            emp.Position.DepartmentId == enRoleLogs.DepartmentId);
 
 
             if (employee is null) throw new KeyNotFoundException(

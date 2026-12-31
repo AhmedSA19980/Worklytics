@@ -17,7 +17,7 @@ namespace Admin.Application
     public  class DepartmentService
     {
         private readonly IDepartmentRepository<Department> _departmentRepository;
-        private readonly IDepartmentManagementRepository _departmentManagmentRepository;
+        private readonly IDepartmentManagementRepository<Department> _departmentManagmentRepository;
         private readonly IConfiguration _configuration;
         public DepartmentService(IDepartmentRepository<Department> departmentService , IConfiguration configuration)
         {

@@ -27,14 +27,15 @@ namespace Admin.Core.models
 
         [Required]
         [ForeignKey("Position")]
-        public int PositionId { get; set; }
+        public int? PositionId { get; set; }
+        public Position Position { get; set; }
+
+  
+        // Departments managed by this user
+        public ICollection<Department> DepartmentsManaged { get; set; } = new List<Department>();
 
         [Required]
-        [ForeignKey("Department")]
-        public int DepartmentId { get; set; }
-
-        [Required]
-        public string EmployeeNumber { get; set; }
+        public string? EmployeeNumber { get; set; }
 
         [Required]
         public string HireDate { get; set; }
@@ -53,6 +54,11 @@ namespace Admin.Core.models
         public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
         public ICollection<RefreshToken> RefreshToken { get; set; } = new HashSet<RefreshToken>();
 
+        public ICollection<ProjectMember> ProjectMemberships { get; set; }
+      = new List<ProjectMember>();
+        public ICollection<UserMeetings> UserMeetings { get; set; }= new List<UserMeetings>();  
+        public ICollection<TaskAssignment> UserTaskAssignments { get; set; } = new List<TaskAssignment>();
+        public ICollection<PasswordResetToken> PasswordResetTokens { get; set; } = new List<PasswordResetToken>();
         public string? ImageProfile { get; set; }
 
     }

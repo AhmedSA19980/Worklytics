@@ -15,13 +15,6 @@ namespace Admin.Core.DTOs.users
         
         public string UserName { get; set; }
 
-        public string EmpolyeeNumber { get; set; }
-
-        public int PositionId { get; set; }
-
-        public int DepartmentId { get; set; }
-        
-        public int? ManagerId { get; set; }
 
         public string Email { get; set; }
 

@@ -19,5 +19,15 @@ namespace  Admin.Core.interfaces.user
         Task<List<string>> GetUserRolesById(int userId);
         Task<bool> IsEmailTakenAsync(string Email);
         Task<bool> IsUserNameTakenAsync(string Email);
+        Task<bool> AssigningEmployeeNoToUser(int userId, string empNo);
+
+         IQueryable<string> GetUserDepartmentName(int userId);
+         IQueryable<string> GetUserPosition(int userId);
+
+        Task<bool> AssigningManagertoEmpolyee(int userId, int managerId);
+        Task<bool> AssigningPositionToEmployee(int userId, int positionId);
+
+      
+
     }
 }

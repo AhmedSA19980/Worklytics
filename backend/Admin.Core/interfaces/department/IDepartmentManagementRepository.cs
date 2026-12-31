@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Admin.Core.interfaces.department
 {
-    public interface IDepartmentManagementRepository
+    public interface IDepartmentManagementRepository<T> : IDepartmentRepository<T>  where T : class  
     {
         Task<bool> SetManagerToDepartmentAsync(RoleLogs enRoleLogs);
     }
