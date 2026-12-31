@@ -1,7 +1,6 @@
 ﻿using Admin.Application.Mappers;
 using Admin.Core.DTOs.employee_score_trans;
 using Admin.Core.Global;
-using Admin.Core.interfaces.Duty;
 using Admin.Core.interfaces.employeescoretransaction;
 using Admin.Core.models;
 using Microsoft.Extensions.Configuration;
