@@ -22,7 +22,11 @@ namespace Admin.Core.models
         [Required]
         [ForeignKey("Department")]
         public int DepartmentId { get; set; }
+        public Department Department { get; set; }
 
+
+        public ICollection<User> Users { get; set; }
+            = new List<User>();
 
         [Required]
         public bool IsActive { get; set; }
